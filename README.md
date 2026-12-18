@@ -55,9 +55,12 @@ flowchart TB
 | Projeto | O que resolve | Stack | Tipo |
 | :--- | :--- | :--- | :--- |
 | **[team-work-plugin](https://github.com/matheuslessing/team-work-plugin)** | Suite de plugins (`teamwork` + `harness-forge`) para Devin CLI/Cloud e Antigravity com orquestração multi-agente, hooks determinísticos, memória de projeto, governança de skills e servidor MCP (`stdio`) embutido. | Node.js, JS, MCP | Ativo |
+| **[payments-idempotency-poc](https://github.com/matheuslessing/payments-idempotency-poc)** | PoC de processamento assíncrono de pagamentos em arquitetura hexagonal com idempotência via `unique index` no MongoDB, retry exponencial + DLQ no RabbitMQ, rastreio por `correlationId` e polling limitado. | Java 21, Spring Boot, RabbitMQ, MongoDB | PoC |
+| **[adr-mcp-server](https://github.com/matheuslessing/adr-mcp-server)** | Servidor MCP `stdio` (JSON-RPC 2.0) sem dependências externas para listar, buscar, ler (`adr://<id>`) e criar ADRs validados em Markdown, acompanhado de um hook determinístico `PreToolUse`. | Node.js, MCP, JSON-RPC | Ativo |
 | **[devin-speckit-plugin](https://github.com/matheuslessing/devin-speckit-plugin)** | Plugin nativo para Devin integrando [`github/spec-kit`](https://github.com/github/spec-kit), skills customizadas, checagem de drift contra upstream e servidor MCP local para experimentos de *spec-driven development* (SDD). | Python, MCP, uv | Experimento |
+| **[dev_assistant_pro_v2](https://github.com/matheuslessing/dev_assistant_pro_v2)** | Protótipo desktop de assistente para dev estruturado em Clean Architecture (Ports & Adapters), LangGraph, LangChain e SQLAlchemy (estudo de 2025). | Python, PyQt6, LangGraph | Estudo |
 
-> **Outros estudos e labs (repositórios privados):** assistente desktop para desenvolvimento em Python (PyQt6, Clean Architecture / Ports & Adapters e LangGraph), plugins para IntelliJ em Kotlin integrando LLMs, servidor MCP para automação local de pipelines de mídia (FFmpeg/NVENC) e protótipos de agentes conversacionais com FastAPI e Next.js.
+> **Outros estudos e labs (repositórios privados):** plugins para IntelliJ em Kotlin integrando LLMs, servidor MCP para automação local de pipelines de mídia (FFmpeg/NVENC) e protótipos de agentes conversacionais com FastAPI e Next.js.
 
 ---
 
