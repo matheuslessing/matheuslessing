@@ -25,18 +25,20 @@ Neste GitHub concentro projetos, plugins e experimentos em **engenharia agêntic
 ### Como estruturo fluxos multi-agente no SDLC
 
 ```mermaid
-flowchart LR
-    In["Demanda (Jira / Figma / Zephyr)"] --> A["1. Análise"]
-    A --> B["2. Dev + Testes"]
-    B --> C["3. Auditor / Revisor"]
-    C -- "Reprovado (até 3x)" --> B
-    C -- "Bloqueado" --> H["HITL (Aprovação Humana)"]
-    C -- "Aprovado" --> D["4. QA Funcional"]
-    D --> E["5. Revisão de Dead-Ends"]
-    E --> H
+flowchart TB
+    subgraph Fluxo["Fluxo Multi-Agente (contexto isolado)"]
+        direction LR
+        A["1. Análise"] --> B["2. Dev + Testes"]
+        B --> C["3. Auditor / Revisor"]
+        C -- "até 3x" --> B
+        C -- "OK" --> D["4. QA"]
+        D --> E["5. Dead-Ends"]
+    end
+    MCP["MCP Server (Node.js) · Hooks Pre/PostToolUse"] -. "Jira, Figma, Zephyr & bloqueios" .-> Fluxo
+    E --> H["HITL (Aprovação Humana)"]
+    C -- "bloqueado" --> H
     H --> F["Skills & ADRs (.md)"]
-    MCP["MCP Server (Node.js) + Hooks"] -. "validação determinística" .-> B
-    MCP -. "consulta e escrita" .-> F
+    MCP -. "consulta e escrita validada" .-> F
 ```
 
 **Princípios que sigo com agentes:**
